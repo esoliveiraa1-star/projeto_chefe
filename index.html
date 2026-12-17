@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Planner Inteligente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16785e">
+  <meta name="description" content="Registre demandas por voz ou texto. Tudo fica salvo no seu celular.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark small">✦</span><strong>Planner<span> Inteligente</span></strong></div>
+      <button id="installBtn" class="ghost" hidden>Instalar app</button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <h1>Vamos organizar o dia.</h1>
+        <p class="muted">Fale ou digite. O app separa título, prazo e prioridade.</p>
+      </div>
+      <div class="today" id="today"></div>
+    </section>
+
+    <section class="stats" aria-label="Resumo">
+      <article><span>Abertas</span><b id="statOpen">0</b></article>
+      <article><span>Atrasadas</span><b id="statLate" class="red">0</b></article>
+      <article><span>Concluídas</span><b id="statDone" class="green">0</b></article>
+    </section>
+
+    <section class="capture">
+      <div>
+        <h2>O que você precisa resolver?</h2>
+        <p class="muted">Ex.: “Cobrar a Philips sobre o Tasy até sexta-feira”.</p>
+      </div>
+      <form id="captureForm">
+        <textarea id="captureText" rows="3" placeholder="Descreva ou dite sua demanda…"></textarea>
+        <div class="capture-actions">
+          <button type="button" id="voiceBtn" class="secondary">🎙 Falar demanda</button>
+          <button type="submit" id="addBtn" class="primary" disabled>Revisar e adicionar</button>
+        </div>
+      </form>
+      <p id="message" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-head">
+        <h2>Minhas demandas</h2>
+        <select id="filter" aria-label="Filtrar por status">
+          <option>Todas</option><option>Pendente</option><option>Em andamento</option>
+          <option>Aguardando terceiros</option><option>Concluída</option>
+        </select>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="backup">
+      <h2>Seus dados</h2>
+      <p class="muted">As demandas ficam apenas neste aparelho. Se limpar os dados do navegador ou trocar de celular, elas somem — por isso faça um backup de vez em quando.</p>
+      <div class="backup-actions">
+        <button id="exportBtn" class="secondary">Salvar backup</button>
+        <button id="importBtn" class="secondary">Restaurar backup</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+    <footer>Planner Inteligente · Funciona sem internet depois da primeira abertura.</footer>
+  </main>
+
+  <dialog id="editor">
+    <form id="editorForm" method="dialog" class="stack">
+      <h2 id="editorTitle">Revisar demanda</h2>
+      <label>Título<input id="fTitle" required maxlength="120"></label>
+      <label>Detalhes<textarea id="fDetails" rows="3"></textarea></label>
+      <div class="row">
+        <label>Categoria<select id="fCategory"></select></label>
+        <label>Prioridade<select id="fPriority"><option>Baixa</option><option>Média</option><option>Alta</option></select></label>
+      </div>
+      <div class="row">
+        <label>Prazo<input id="fDue" type="date"></label>
+        <label>Status<select id="fStatus"><option>Pendente</option><option>Em andamento</option><option>Aguardando terceiros</option><option>Concluída</option></select></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="fDelete" class="delete" hidden>Excluir</button>
+        <span class="spacer"></span>
+        <button type="button" id="fCancel" class="ghost">Cancelar</button>
+        <button type="submit" class="primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
