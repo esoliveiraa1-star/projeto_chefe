@@ -2,7 +2,7 @@
 const CACHE = "planner-v1";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./parser.js",
-  "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"
+  "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {
